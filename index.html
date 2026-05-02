@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Физика 9 класс | Термоядерные реакции & Элементарные частицы</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        :root {
+            --neon-cyan: #00f0ff;
+            --neon-pink: #ff00aa;
+            --neon-purple: #b400ff;
+            --neon-green: #00ff88;
+            --neon-yellow: #ffe600;
+            --neon-orange: #ff6600;
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121a;
+            --bg-card-hover: #1a1a2e;
+            --text-primary: #e0e0ff;
+            --text-secondary: #8888aa;
+            --border-glow: rgba(0, 240, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-particles .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.12;
+            animation: floatOrb 20s ease-in-out infinite;
+        }
+
+        .bg-particles .orb:nth-child(1) {
+            width: 500px; height: 500px;
+            background: var(--neon-cyan);
+            top: -10%; left: -5%;
+            animation-duration: 25s;
+        }
+
+        .bg-particles .orb:nth-child(2) {
+            width: 400px; height: 400px;
+            background: var(--neon-pink);
+            top: 50%; right: -10%;
+            animation-duration: 30s;
+            animation-delay: -5s;
+        }
+
+        .bg-particles .orb:nth-child(3) {
+            width: 350px; height: 350px;
+            background: var(--neon-purple);
+            bottom: -5%; left: 30%;
+            animation-duration: 22s;
+            animation-delay: -10s;
+        }
+
+        .bg-particles .orb:nth-child(4) {
+            width: 300px; height: 300px;
+            background: var(--neon-green);
+            top: 30%; left: 50%;
+            animation-duration: 28s;
+            animation-delay: -15s;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(80px, -60px) scale(1.1); }
+            50% { transform: translate(-40px, 80px) scale(0.9); }
+            75% { transform: translate(60px, 40px) scale(1.05); }
+        }
+
+        /* ===== GRID OVERLAY ===== */
+        .grid-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            position: fixed;
+            top: 0; left: -340px;
+            width: 340px;
+            height: 100vh;
+            background: linear-gradient(180deg, #0d0d18 0%, #111122 100%);
+            border-right: 1px solid rgba(0, 240, 255, 0.2);
+            z-index: 1000;
+            transition: left 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow-y: auto;
+            box-shadow: 5px 0 30px rgba(0, 240, 255, 0.1);
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+            text-align: center;
+        }
+
+        .sidebar-header h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .sidebar-header .subtitle {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .sidebar-nav {
+            padding: 16px 0;
+        }
+
+        .sidebar-section-title {
+            padding: 8px 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.65rem;
+            color: var(--neon-pink);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 12px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .sidebar-link:hover {
+            color: var(--neon-cyan);
+            background: rgba(0, 240, 255, 0.05);
+            border-left-color: var(--neon-cyan);
+        }
+
+        .sidebar-link .icon {
+            font-size: 1.2rem;
+            width: 28px;
+            text-align: center;
+        }
+
+        .sidebar-link .num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--neon-purple);
+            min-width: 22px;
+        }
+
+        /* ===== SIDEBAR TOGGLE BUTTON ===== */
+        .sidebar-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            width: 50px;
+            height: 50px;
+            background: var(--bg-card);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+        }
+
+        .sidebar-toggle:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .sidebar-toggle .bar {
+            width: 22px;
+            height: 2px;
+            background: var(--neon-cyan);
+            border-radius: 2px;
+            transition: all 0.3s;
+            box-shadow: 0 0 6px rgba(0, 240, 255, 0.5);
+        }
+
+        .sidebar-toggle .bar + .bar {
+            margin-top: 5px;
+        }
+
+        .sidebar-toggle.active .bar:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .sidebar-toggle.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+
+        .sidebar-toggle.active .bar:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== OVERLAY ===== */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+            backdrop-filter: blur(4px);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            position: relative;
+            z-index: 1;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 30px 24px 80px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 20px;
+            border: 1px solid var(--neon-cyan);
+            border-radius: 50px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--neon-cyan);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15), inset 0 0 15px rgba(0, 240, 255, 0.05);
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 20px rgba(0, 240, 255, 0.3));
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ===== SECTION ===== */
+        .section {
+            margin-top: 50px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 30px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+        }
+
+        .section-header .section-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .section-header .section-icon.cyan {
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+        }
+
+        .section-header .section-icon.pink {
+            background: rgba(255, 0, 170, 0.1);
+            border: 1px solid rgba(255, 0, 170, 0.3);
+            box-shadow: 0 0 15px rgba(255, 0, 170, 0.1);
+        }
+
+        .section-header .section-icon.purple {
+            background: rgba(180, 0, 255, 0.1);
+            border: 1px solid rgba(180, 0, 255, 0.3);
+            box-shadow: 0 0 15px rgba(180, 0, 255, 0.1);
+        }
+
+        .section-header .section-icon.green {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.1);
+        }
+
+        .section-header .section-icon.yellow {
+            background: rgba(255, 230, 0, 0.1);
+            border: 1px solid rgba(255, 230, 0, 0.3);
+            box-shadow: 0 0 15px rgba(255, 230, 0, 0.1);
+        }
+
+        .section-header .section-icon.orange {
+            background: rgba(255, 102, 0, 0.1);
+            border: 1px solid rgba(255, 102, 0, 0.3);
+            box-shadow: 0 0 15px rgba(255, 102, 0, 0.1);
+        }
+
+        .section-header h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 24px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 240, 255, 0.15);
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--neon-cyan);
+        }
+
+        .card p, .card li {
+            font-size: 1rem;
+            line-height: 1.75;
+            color: var(--text-secondary);
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card ul li {
+            padding: 6px 0 6px 24px;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 4px;
+            color: var(--neon-cyan);
+            font-weight: bold;
+        }
+
+        .card strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .highlight {
+            color: var(--neon-cyan);
+            font-weight: 600;
+        }
+
+        .highlight-pink {
+            color: var(--neon-pink);
+            font-weight: 600;
+        }
+
+        .highlight-green {
+            color: var(--neon-green);
+            font-weight: 600;
+        }
+
+        .highlight-yellow {
+            color: var(--neon-yellow);
+            font-weight: 600;
+        }
+
+        .highlight-purple {
+            color: var(--neon-purple);
+            font-weight: 600;
+        }
+
+        /* ===== FORMULA ===== */
+        .formula-box {
+            background: rgba(0, 240, 255, 0.04);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 18px 0;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.15rem;
+            color: var(--neon-cyan);
+            letter-spacing: 1px;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.05), inset 0 0 20px rgba(0, 240, 255, 0.02);
+            overflow-x: auto;
+        }
+
+        .formula-box.pink {
+            background: rgba(255, 0, 170, 0.04);
+            border-color: rgba(255, 0, 170, 0.15);
+            color: var(--neon-pink);
+            box-shadow: 0 0 20px rgba(255, 0, 170, 0.05), inset 0 0 20px rgba(255, 0, 170, 0.02);
+        }
+
+        .formula-box.green {
+            background: rgba(0, 255, 136, 0.04);
+            border-color: rgba(0, 255, 136, 0.15);
+            color: var(--neon-green);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.05), inset 0 0 20px rgba(0, 255, 136, 0.02);
+        }
+
+        .formula-box.yellow {
+            background: rgba(255, 230, 0, 0.04);
+            border-color: rgba(255, 230, 0, 0.15);
+            color: var(--neon-yellow);
+            box-shadow: 0 0 20px rgba(255, 230, 0, 0.05), inset 0 0 20px rgba(255, 230, 0, 0.02);
+        }
+
+        .formula-box.purple {
+            background: rgba(180, 0, 255, 0.04);
+            border-color: rgba(180, 0, 255, 0.15);
+            color: var(--neon-purple);
+            box-shadow: 0 0 20px rgba(180, 0, 255, 0.05), inset 0 0 20px rgba(180, 0, 255, 0.02);
+        }
+
+        .formula-label {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        /* ===== INFO BOX ===== */
+        .info-box {
+            background: rgba(180, 0, 255, 0.05);
+            border-left: 3px solid var(--neon-purple);
+            border-radius: 0 12px 12px 0;
+            padding: 18px 22px;
+            margin: 18px 0;
+        }
+
+        .info-box p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .info-box .info-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            color: var(--neon-purple);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        /* ===== WARNING BOX ===== */
+        .warning-box {
+            background: rgba(255, 102, 0, 0.05);
+            border-left: 3px solid var(--neon-orange);
+            border-radius: 0 12px 12px 0;
+            padding: 18px 22px;
+            margin: 18px 0;
+        }
+
+        .warning-box .warn-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            color: var(--neon-orange);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        /* ===== TASK / PROBLEM ===== */
+        .task-card {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.04), rgba(0, 240, 255, 0.04));
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            border-radius: 16px;
+            padding: 32px;
+            margin: 24px 0;
+            position: relative;
+        }
+
+        .task-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.02), transparent);
+            pointer-events: none;
+        }
+
+        .task-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            color: var(--neon-green);
+            margin-bottom: 16px;
+        }
+
+        .task-condition {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin: 16px 0;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-primary);
+        }
+
+        .solution-steps {
+            margin-top: 20px;
+        }
+
+        .step {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            color: var(--neon-green);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content h4 {
+            font-size: 1rem;
+            color: var(--neon-green);
+            margin-bottom: 6px;
+        }
+
+        .step-content p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .answer-box {
+            background: rgba(0, 255, 136, 0.08);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .answer-box .answer-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            color: var(--neon-green);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .answer-box .answer-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.3rem;
+            color: var(--neon-green);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        /* ===== TABLE ===== */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            font-size: 0.9rem;
+        }
+
+        .data-table th {
+            background: rgba(0, 240, 255, 0.08);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            padding: 12px 16px;
+            text-align: left;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            color: var(--neon-cyan);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .data-table td {
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 10px 16px;
+            color: var(--text-secondary);
+        }
+
+        .data-table tr:hover td {
+            background: rgba(0, 240, 255, 0.03);
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--neon-cyan), var(--neon-pink), var(--neon-purple));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 24px;
+            padding-left: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        .timeline-item:nth-child(even)::before {
+            background: var(--neon-pink);
+            box-shadow: 0 0 10px rgba(255, 0, 170, 0.5);
+        }
+
+        .timeline-item:nth-child(3n)::before {
+            background: var(--neon-purple);
+            box-shadow: 0 0 10px rgba(180, 0, 255, 0.5);
+        }
+
+        .timeline-item .time-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--neon-cyan);
+            margin-bottom: 4px;
+        }
+
+        .timeline-item p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        /* ===== SCROLL TO TOP ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-top:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.3);
+        }
+
+        .scroll-top svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: var(--neon-cyan);
+            stroke-width: 2;
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink), var(--neon-purple));
+            z-index: 1002;
+            transition: width 0.1s;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 300px;
+                left: -310px;
+            }
+
+            .main-content {
+                padding: 20px 16px 60px;
+            }
+
+            .hero {
+                padding: 40px 10px 30px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .task-card {
+                padding: 20px;
+            }
+
+            .formula-box {
+                font-size: 0.95rem;
+                padding: 14px 16px;
+            }
+
+            .sidebar-toggle {
+                top: 14px;
+                left: 14px;
+                width: 44px;
+                height: 44px;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== COLLAPSIBLE ===== */
+        .collapsible-header {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            user-select: none;
+        }
+
+        .collapsible-header .arrow {
+            transition: transform 0.3s;
+            color: var(--neon-cyan);
+            font-size: 1.2rem;
+        }
+
+        .collapsible-header.open .arrow {
+            transform: rotate(180deg);
+        }
+
+        .collapsible-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .collapsible-body.open {
+            max-height: 3000px;
+        }
+
+        /* ===== PARTICLE ICON ===== */
+        .particle-icon {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            vertical-align: middle;
+            margin-right: 4px;
+        }
+
+        .pi-proton { background: #ff4444; box-shadow: 0 0 8px rgba(255,68,68,0.5); }
+        .pi-neutron { background: #4488ff; box-shadow: 0 0 8px rgba(68,136,255,0.5); }
+        .pi-electron { background: #44ff44; box-shadow: 0 0 8px rgba(68,255,68,0.5); }
+        .pi-positron { background: #ff44ff; box-shadow: 0 0 8px rgba(255,68,255,0.5); }
+        .pi-photon { background: #ffff44; box-shadow: 0 0 8px rgba(255,255,68,0.5); }
+        .pi-neutrino { background: #888888; box-shadow: 0 0 8px rgba(136,136,136,0.5); }
+
+        /* ===== COLLIDER VISUAL ===== */
+        .collider-visual {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+        }
+
+        .collider-ring {
+            display: inline-block;
+            width: 200px;
+            height: 200px;
+            border: 2px solid rgba(0, 240, 255, 0.3);
+            border-radius: 50%;
+            position: relative;
+            animation: spinSlow 20s linear infinite;
+        }
+
+        .collider-ring::before,
+        .collider-ring::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .collider-ring::before {
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--neon-cyan);
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        .collider-ring::after {
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--neon-pink);
+            box-shadow: 0 0 15px var(--neon-pink);
+        }
+
+        .collider-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--neon-yellow), transparent);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.3); }
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 60px;
+        }
+
+        .footer p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .footer .footer-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Effects -->
+    <div class="bg-particles">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+    <div class="grid-overlay"></div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Sidebar Toggle -->
+    <div class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>☢ ФИЗИКА 9</h2>
+            <div class="subtitle">Интерактивный урок</div>
+        </div>
+        <div class="sidebar-nav">
+            <div class="sidebar-section-title">🔥 Термоядерные реакции</div>
+            <a class="sidebar-link" onclick="scrollToSection('section1')">
+                <span class="num">01</span>
+                <span class="icon">⚡</span>
+                Термоядерная реакция
+            </a>
+            <a class="sidebar-link" onclick="scrollToSection('section2')">
+                <span class="num">02</span>
+                <span class="icon">💥</span>
+                Неуправляемые реакции
+            </a>
+            <a class="sidebar-link" onclick="scrollToSection('section3')">
+                <span class="num">03</span>
+                <span class="icon">🔬</span>
+                Управляемые реакции
+            </a>
+            <a class="sidebar-link" onclick="scrollToSection('section4')">
+                <span class="num">04</span>
+                <span class="icon">📐</span>
+                Энергия выхода
+            </a>
+            <a class="sidebar-link" onclick="scrollToSection('section5')">
+                <span class="num">05</span>
+                <span class="icon">🏥</span>
+                Радиоизотопы
+            </a>
+            <a class="sidebar-link" onclick="scrollToSection('section6')">
+                <span class="num">06</span>
+                <span class="icon">🛡️</span>
+                Защита от радиации
+            </a>
+            <a class="sidebar-link" onclick="scrollToSection('section7')">
+                <span class="num">07</span>
+                <span class="icon">📝</span>
+                Задача с решением
+            </a>
+
+            <div class="sidebar-section-title">🔮 Элементарные частицы</div>
+            <a class="sidebar-link" onclick="scrollToSection('section8')">
+                <span class="num">08</span>
+                <span class="icon">🌌</span>
+                Частицы вещества и поля
+            </a>
+            <a class="sidebar-link" onclick="scrollToSection('section9')">
+                <span class="num">09</span>
+                <span class="icon">🔄</span>
+                Античастицы
+            </a>
+            <a class="sidebar-link" onclick="scrollToSection('section10')">
+                <span class="num">10</span>
+                <span class="icon">✨</span>
+                Превращение частиц
+            </a>
+            <a class="sidebar-link" onclick="scrollToSection('section11')">
+                <span class="num">11</span>
+                <span class="icon">🧩</span>
+                Состав нуклонов
+            </a>
+            <a class="sidebar-link" onclick="scrollToSection('section12')">
+                <span class="num">12</span>
+                <span class="icon">🌠</span>
+                Космические лучи
+            </a>
+            <a class="sidebar-link" onclick="scrollToSection('section13')">
+                <span class="num">13</span>
+                <span class="icon">⏳</span>
+                Хронология Вселенной
+            </a>
+            <a class="sidebar-link" onclick="scrollToSection('section14')">
+                <span class="num">14</span>
+                <span class="icon">⚛️</span>
+                Адронный коллайдер
+            </a>
+        </div>
+    </nav>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Hero -->
+        <section class="hero fade-in">
+            <div class="hero-badge">Физика • 9 класс</div>
+            <h1>Термоядерные реакции<br>& Элементарные частицы</h1>
+            <p>Погрузитесь в мир ядерной физики — от синтеза лёгких ядер до фундаментальных частиц, из которых состоит наша Вселенная</p>
+        </section>
+
+        <!-- ==================== ЧАСТЬ 1: ТЕРМОЯДЕРНЫЕ РЕАКЦИИ ==================== -->
+
+        <!-- 1. Термоядерная реакция -->
+        <section class="section fade-in" id="section1">
+            <div class="section-header">
+                <div class="section-icon cyan">⚡</div>
+                <h2>1. Термоядерная реакция</h2>
+            </div>
+
+            <div class="card">
+                <h3>Что такое термоядерная реакция?</h3>
+                <p><strong>Термоядерная реакция</strong> — это реакция слияния (синтеза) лёгких атомных ядер в более тяжёлые ядра, происходящая при чрезвычайно высоких температурах (миллионы градусов).</p>
+
+                <div class="info-box">
+                    <div class="info-title">💡 Ключевая идея</div>
+                    <p>При слиянии лёгких ядер масса образовавшегося ядра <strong>меньше</strong> суммы масс исходных ядер. Эта «потерянная» масса (дефект массы) превращается в огромное количество энергии согласно формуле <strong>Эйнштейна</strong>.</p>
+                </div>
+
+                <div class="formula-label">Формула Эйнштейна</div>
+                <div class="formula-box">E = Δm · c²</div>
+
+                <p>Где <span class="highlight">Δm</span> — дефект массы, <span class="highlight">c</span> — скорость света (≈ 3·10⁸ м/с).</p>
+
+                <p style="margin-top: 14px;">Термоядерные реакции являются источником энергии <strong>звёзд</strong>, в том числе нашего <strong>Солнца</strong>. В недрах Солнца при температуре около <span class="highlight">15 млн °C</span> происходит слияние ядер водорода в ядра гелия.</p>
+            </div>
+
+            <div class="card">
+                <h3>Протон-протонный цикл (реакции на Солнце)</h3>
+                <p>Основная цепочка реакций на Солнце:</p>
+
+                <div class="formula-label">Реакция синтеза дейтерия</div>
+                <div class="formula-box">¹₁H + ¹₁H → ²₁H + ⁰₊₁e + ν</div>
+
+                <div class="formula-label">Образование гелия-3</div>
+                <div class="formula-box">²₁H + ¹₁H → ³₂He + γ</div>
+
+                <div class="formula-label">Образование гелия-4</div>
+                <div class="formula-box">³₂He + ³₂He → ⁴₂He + ¹₁H + ¹₁H</div>
+
+                <p style="margin-top: 14px;">Суммарно из <strong>4 протонов</strong> образуется <strong>1 ядро гелия-4</strong>, при этом выделяется энергия ≈ <span class="highlight-green">26,7 МэВ</span>.</p>
+            </div>
+        </section>
+
+        <!-- 2. Неуправляемые термоядерные реакции -->
+        <section class="section fade-in" id="section2">
+            <div class="section-header">
+                <div class="section-icon pink">💥</div>
+                <h2>2. Неуправляемые термоядерные реакции</h2>
+            </div>
+
+            <div class="card">
+                <h3>Водородная бомба</h3>
+                <p><strong>Неуправляемая термоядерная реакция</strong> — это реакция синтеза, которая протекает мгновенно и не контролируется. Самый известный пример — <span class="highlight-pink">водородная (термоядерная) бомба</span>.</p>
+
+                <p style="margin-top: 12px;">Принцип действия:</p>
+                <ul>
+                    <li>В качестве «запала» используется обычный <strong>атомный заряд</strong> (деление урана или плутония)</li>
+                    <li>Взрыв атомного заряда создаёт температуру в <strong>десятки миллионов градусов</strong></li>
+                    <li>При такой температуре начинается термоядерная реакция синтеза лёгких ядер</li>
+                    <li>Энергия выделяется <strong>мгновенно</strong> — происходит колоссальный взрыв</li>
+                </ul>
+
+                <div class="warning-box">
+                    <div class="warn-title">⚠️ Разрушительная сила</div>
+                    <p>Мощность термоядерной бомбы может в <strong>тысячи раз</strong> превышать мощность атомной бомбы, сброшенной на Хиросиму. Самая мощная испытанная бомба — <strong>«Царь-бомба»</strong> (АН602) — имела мощность ≈ 58 Мт тротилового эквивалента.</p>
+                </div>
+
+                <div class="formula-label">Типичная реакция в термоядерной бомбе</div>
+                <div class="formula-box pink">²₁H + ³₁H → ⁴₂He + ¹₀n + 17,6 МэВ</div>
+
+                <p>Это реакция синтеза <strong>дейтерия</strong> (²₁H) и <strong>трития</strong> (³₁H) с образованием гелия-4 и нейтрона.</p>
+            </div>
+        </section>
+
+        <!-- 3. Управляемые термоядерные реакции -->
+        <section class="section fade-in" id="section3">
+            <div class="section-header">
+                <div class="section-icon purple">🔬</div>
+                <h2>3. Управляемые термоядерные реакции</h2>
+            </div>
+
+            <div class="card">
+                <h3>Управляемый термоядерный синтез (УТС)</h3>
+                <p><strong>Управляемый термоядерный синтез</strong> — это попытка заставить реакцию синтеза протекать <em>медленно и контролируемо</em>, чтобы получать энергию для практического использования.</p>
+
+                <p style="margin-top: 12px;">Это «<span class="highlight-purple">Святой Грааль</span>» энергетики, потому что:</p>
+                <ul>
+                    <li>Топливо (дейтерий) практически <strong>неисчерпаемо</strong> — содержится в морской воде</li>
+                    <li>Нет долгоживущих радиоактивных отходов (в отличие от АЭС)</li>
+                    <li>Нет риска неконтролируемой цепной реакции</li>
+                    <li>Выделение огромного количества энергии из малого количества топлива</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Основные подходы к удержанию плазмы</h3>
+
+                <div class="formula-label">1. Магнитное удержание (Токамак)</div>
+                <p>Плазма удерживается мощным <strong>магнитным полем</strong> в тороидальной камере. Вещество в состоянии плазмы не касается стенок реактора.</p>
+
+                <div class="formula-label">2. Инерциальный удержание</div>
+                <p>Маленькая капсула с топливом (дейтерий-тритий) сжимается мощными <strong>лазерными импульсами</strong> до температур и давлений, необходимых для синтеза.</p>
+
+                <div class="info-box">
+                    <div class="info-title">🌍 Проект ITER</div>
+                    <p><strong>ITER</strong> (International Thermonuclear Experimental Reactor) — международный экспериментальный термоядерный реактор, строящийся во Франции. Цель: получить <strong>500 МВт</strong> термоядерной мощности при затрате 50 МВт на нагрев (коэффициент усиления Q = 10).</p>
+                </div>
+
+                <p>Температура плазмы в токамаке должна достигать <span class="highlight">150–300 млн °C</span> — в 10 раз выше, чем в центре Солнца!</p>
+            </div>
+        </section>
+
+        <!-- 4. Энергия выхода ядерной реакции -->
+        <section class="section fade-in" id="section4">
+            <div class="section-header">
+                <div class="section-icon green">📐</div>
+                <h2>4. Энергия выхода ядерной реакции</h2>
+            </div>
+
+            <div class="card">
+                <h3>Энергетический выход реакции</h3>
+                <p><strong>Энергетический выход ядерной реакции (Q)</strong> — это разность суммарной энергии покоя частиц до реакции и после реакции.</p>
+
+                <div class="formula-label">Формула энергетического выхода</div>
+                <div class="formula-box green">Q = (m₁ + m₂ − m₃ − m₄) · c² = Δm · c²</div>
+
+                <p>Где:</p>
+                <ul>
+                    <li><strong>m₁, m₂</strong> — массы исходных ядер (частиц)</li>
+                    <li><strong>m₃, m₄</strong> — массы продуктов реакции</li>
+                    <li><strong>Δm</strong> — дефект массы (разность масс)</li>
+                    <li><strong>c</strong> — скорость света в вакууме</li>
+                </ul>
+
+                <div class="info-box">
+                    <div class="info-title">📌 Правило</div>
+                    <p>Если <strong>Q > 0</strong> — энергия <span class="highlight-green">выделяется</span> (экзоэнергетическая реакция).<br>
+                    Если <strong>Q < 0</strong> — энергия <span class="highlight-pink">поглощается</span> (эндоэнергетическая реакция).</p>
+                </div>
+
+                <p style="margin-top: 14px;">На практике часто используют соотношение:</p>
+                <div class="formula-box green">1 а.е.м. ≈ 931,5 МэВ</div>
+                <p>Это позволяет вычислять энергию, подставляя массы в <strong>атомных единицах массы (а.е.м.)</strong>.</p>
+            </div>
+
+            <div class="card">
+                <h3>Удельная энергия</h3>
+                <p>Термоядерные реакции выделяют значительно <strong>больше энергии на единицу массы</strong>, чем реакции деления тяжёлых ядер:</p>
+
+                <table class="data-table">
+                    <tr>
+                        <th>Реакция</th>
+                        <th>Энергия на 1 кг топлива</th>
+                    </tr>
+                    <tr>
+                        <td>Синтез D-T</td>
+                        <td>≈ 3,4·10¹⁴ Дж/кг</td>
+                    </tr>
+                    <tr>
+                        <td>Деление ²³⁵U</td>
+                        <td>≈ 8,2·10¹³ Дж/кг</td>
+                    </tr>
+                    <tr>
+                        <td>Сжигание угля</td>
+                        <td>≈ 3·10⁷ Дж/кг</td>
+                    </tr>
+                </table>
+
+                <p style="margin-top: 10px;">Термоядерный синтез даёт примерно в <span class="highlight-green">в 4 раза больше энергии</span> на килограмм топлива, чем деление урана, и в <strong>10 миллионов раз</strong> больше, чем сжигание угля!</p>
+            </div>
+        </section>
+
+        <!-- 5. Радиоизотопы -->
+        <section class="section fade-in" id="section5">
+            <div class="section-header">
+                <div class="section-icon yellow">🏥</div>
+                <h2>5. Радиоизотопы. Применение радиоактивных изотопов</h2>
+            </div>
+
+            <div class="card">
+                <h3>Что такое радиоизотопы?</h3>
+                <p><strong>Радиоактивные изотопы (радиоизотопы)</strong> — это нестабильные изотопы химических элементов, ядра которых самопроизвольно распадаются, испуская ионизирующее излучение (α-, β-частицы, γ-кванты).</p>
+
+                <div class="formula-label">Закон радиоактивного распада</div>
+                <div class="formula-box yellow">N = N₀ · 2^(−t/T)</div>
+
+                <p>Где <strong>N₀</strong> — начальное число ядер, <strong>N</strong> — число нераспавшихся ядер через время <strong>t</strong>, <strong>T</strong> — период полураспада.</p>
+            </div>
+
+            <div class="card">
+                <h3>Применение радиоизотопов</h3>
+
+                <p><strong>🏥 Медицина:</strong></p>
+                <ul>
+                    <li><strong>Диагностика:</strong> ⁹⁹ᵐTc (технеций-99m) — самый широко используемый радиофармпрепарат для сцинтиграфии</li>
+                    <li><strong>Терапия:</strong> ¹³¹I (йод-131) — лечение заболеваний щитовидной железы; ⁶⁰Co (кобальт-60) — лучевая терапия опухолей</li>
+                    <li><strong>ПЭТ-сканирование:</strong> ¹⁸F (фтор-18) в составе фтордезоксиглюкозы</li>
+                </ul>
+
+                <p style="margin-top: 14px;"><strong>🏭 Промышленность:</strong></p>
+                <ul>
+                    <li><strong>Дефектоскопия:</strong> контроль сварных швов и трубопроводов γ-излучением (¹⁹²Ir)</li>
+                    <li><strong>Толщиномеры:</strong> измерение толщины листовых материалов</li>
+                    <li><strong>Радиоизотопные источники энергии</strong> (РИТЭГ) — для космических аппаратов, маяков</li>
+                </ul>
+
+                <p style="margin-top: 14px;"><strong>🌾 Сельское хозяйство:</strong></p>
+                <ul>
+                    <li>Выведение новых сортов растений (радиационный мутагенез)</li>
+                    <li>Стерилизация продуктов питания</li>
+                    <li>Использование меченых атомов для изучения обмена веществ у растений</li>
+                </ul>
+
+                <p style="margin-top: 14px;"><strong>🔬 Наука:</strong></p>
+                <ul>
+                    <li><strong>Радиоуглеродное датирование:</strong> ¹⁴C (углерод-14) — определение возраста органических останков (T = 5730 лет)</li>
+                    <li>Меченые атомы для изучения химических реакций</li>
+                    <li>Определение возраста горных пород (уран-свинцовый метод)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 6. Защита от радиоактивных излучений -->
+        <section class="section fade-in" id="section6">
+            <div class="section-header">
+                <div class="section-icon orange">🛡️</div>
+                <h2>6. Защита от радиоактивных излучений</h2>
+            </div>
+
+            <div class="card">
+                <h3>Виды ионизирующего излучения</h3>
+
+                <table class="data-table">
+                    <tr>
+                        <th>Вид</th>
+                        <th>Частица</th>
+                        <th>Проникающая способность</th>
+                        <th>Защита</th>
+                    </tr>
+                    <tr>
+                        <td><strong>α-излучение</strong></td>
+                        <td>Ядро ⁴₂He</td>
+                        <td>Низкая (несколько см в воздухе)</td>
+                        <td>Лист бумаги, кожа</td>
+                    </tr>
+                    <tr>
+                        <td><strong>β-излучение</strong></td>
+                        <td>Электрон / позитрон</td>
+                        <td>Средняя (метры в воздухе)</td>
+                        <td>Алюминий (несколько мм)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>γ-излучение</strong></td>
+                        <td>Фотон высокой энергии</td>
+                        <td>Высокая (сотни метров)</td>
+                        <td>Свинец, бетон (толстый слой)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Нейтронное</strong></td>
+                        <td>Нейтрон</td>
+                        <td>Очень высокая</td>
+                        <td>Вода, парафин, бор</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>Принципы радиационной защиты</h3>
+
+                <p><strong>Три основных принципа:</strong></p>
+                <ul>
+                    <li><strong>⏱️ Время:</strong> чем меньше время контакта с источником, тем меньше полученная доза. <em>Сокращайте время пребывания в зоне излучения.</em></li>
+                    <li><strong>📏 Расстояние:</strong> интенсивность излучения убывает обратно пропорционально квадрату расстояния: <em>I ~ 1/r²</em>. <em>Увеличивайте расстояние!</em></li>
+                    <li><strong>🧱 Экранирование:</strong> используйте материалы, поглощающие излучение.</li>
+                </ul>
+
+                <div class="formula-label">Закон ослабления излучения</div>
+                <div class="formula-box">I = I₀ · e^(−μx)</div>
+
+                <p>Где <strong>I₀</strong> — начальная интенсивность, <strong>I</strong> — интенсивность после прохождения через слой толщины <strong>x</strong>, <strong>μ</strong> — линейный коэффициент ослабления.</p>
+
+                <div class="warning-box">
+                    <div class="warn-title">☢ Единицы измерения</div>
+                    <p><strong>Поглощённая доза:</strong> 1 Грей (Гр) = 1 Дж/кг<br>
+                    <strong>Эквивалентная доза:</strong> 1 Зиверт (Зв) = 1 Дж/кг × коэффициент качества<br>
+                    <strong>Предельно допустимая доза</strong> для населения: 1 мЗв/год (сверх естественного фона ≈ 2,4 мЗв/год)</p>
+                </div>
+
+                <p style="margin-top: 14px;"><strong>Материалы для защиты:</strong></p>
+                <ul>
+                    <li><strong>Свинец</strong> — лучший для γ-излучения (высокая плотность)</li>
+                    <li><strong>Бетон</strong> — универсальный, используется для стен реакторов</li>
+                    <li><strong>Вода</strong> — замедляет нейтроны</li>
+                    <li><strong>Бор</strong> — поглощает нейтроны (борный стержни в реакторах)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 7. Задача с решением -->
+        <section class="section fade-in" id="section7">
+            <div class="section-header">
+                <div class="section-icon green">📝</div>
+                <h2>7. Задача: Энергия ядерной реакции</h2>
+            </div>
+
+            <div class="task-card">
+                <h3>📝 Задача</h3>
+
+                <div class="task-condition">
+                    <strong>Условие:</strong> Вычислите энергетический выход термоядерной реакции синтеза дейтерия и трития:<br><br>
+                    <div class="formula-box" style="margin: 10px 0; font-size: 1rem;">²₁H + ³₁H → ⁴₂He + ¹₀n</div><br>
+                    Массы ядер (в а.е.м.):<br>
+                    m(²₁H) = 2,01410 а.е.м.<br>
+                    m(³₁H) = 3,01605 а.е.м.<br>
+                    m(⁴₂He) = 4,00260 а.е.м.<br>
+                    m(¹₀n) = 1,00866 а.е.м.<br>
+                    1 а.е.м. ≈ 931,5 МэВ
+                </div>
+
+                <div class="solution-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Запишем формулу энергетического выхода</h4>
+                            <p>Энергетический выход реакции определяется дефектом массы:</p>
+                            <div class="formula-box green" style="font-size: 1rem;">Q = (mᵢₛₓ − mₚᵣₒ𝒹) · 931,5 МэВ</div>
+                            <p>где mᵢₛₓ — суммарная масса исходных ядер, mₚᵣₒ𝒹 — суммарная масса продуктов реакции.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Вычислим сумму масс исходных ядер</h4>
+                            <p>mᵢₛₓ = m(²₁H) + m(³₁H)</p>
+                            <div class="formula-box green" style="font-size: 1rem;">mᵢₛₓ = 2,01410 + 3,01605 = 5,03015 а.е.м.</div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Вычислим сумму масс продуктов реакции</h4>
+                            <p>mₚᵣₒ𝒹 = m(⁴₂He) + m(¹₀n)</p>
+                            <div class="formula-box green" style="font-size: 1rem;">mₚᵣₒ𝒹 = 4,00260 + 1,00866 = 5,01126 а.е.м.</div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Найдём дефект массы</h4>
+                            <p>Δm = mᵢₛₓ − mₚᵣₒ𝒹</p>
+                            <div class="formula-box green" style="font-size: 1rem;">Δm = 5,03015 − 5,01126 = 0,01889 а.е.м.</div>
+                            <p>Масса уменьшилась — значит, энергия <span class="highlight-green">выделяется</span>.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4>Вычислим энергетический выход</h4>
+                            <p>Q = Δm · 931,5 МэВ</p>
+                            <div class="formula-box green" style="font-size: 1rem;">Q = 0,01889 · 931,5 ≈ 17,6 МэВ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="answer-box">
+                    <div class="answer-label">✅ ОТВЕТ</div>
+                    <div class="answer-value">Q ≈ 17,6 МэВ</div>
+                </div>
+
+                <div class="info-box" style="margin-top: 20px;">
+                    <div class="info-title">💡 Вывод</div>
+                    <p>Реакция синтеза дейтерия и трития выделяет <strong>17,6 МэВ</strong> энергии. Это одна из самых перспективных реакций для управляемого термоядерного синтеза, поскольку она имеет наименьшую требуемую температуру среди всех термоядерных реакций.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ЧАСТЬ 2: ЭЛЕМЕНТАРНЫЕ ЧАСТИЦЫ ==================== -->
+
+        <!-- 8. Элементарные частицы -->
+        <section class="section fade-in" id="section8">
+            <div class="section-header">
+                <div class="section-icon cyan">🌌</div>
+                <h2>8. Элементарные частицы</h2>
+            </div>
+
+            <div class="card">
+                <h3>Частицы вещества (фермионы)</h3>
+                <p><strong>Элементарные частицы</strong> — это мельчайшие «кирпичики» материи, которые (по современным представлениям) не имеют внутренней структуры.</p>
+
+                <p style="margin-top: 12px;"><strong>Классификация частиц вещества:</strong></p>
+
+                <p><strong>🔴 Лептоны</strong> — не участвуют в сильном взаимодействии:</p>
+                <ul>
+                    <li><span class="particle-icon pi-electron"></span> <strong>Электрон</strong> (e⁻) — масса 0,511 МэВ, заряд −1</li>
+                    <li><span class="particle-icon pi-electron"></span> <strong>Мюон</strong> (μ⁻) — масса 105,7 МэВ, «тяжёлый электрон»</li>
+                    <li><span class="particle-icon pi-electron"></span> <strong>Тау-лептон</strong> (τ⁻) — масса 1777 МэВ</li>
+                    <li><span class="particle-icon pi-neutrino"></span> <strong>Нейтрино</strong> (νₑ, νμ, ντ) — почти нулевая масса, нейтральны</li>
+                </ul>
+
+                <p style="margin-top: 12px;"><strong>🔵 Кварки</strong> — участвуют в сильном взаимодействии, из них состоят адроны:</p>
+                <ul>
+                    <li><strong>u (up)</strong> — заряд +⅔</li>
+                    <li><strong>d (down)</strong> — заряд −⅓</li>
+                    <li><strong>s (strange)</strong> — заряд −⅓</li>
+                    <li><strong>c (charm)</strong> — заряд +⅔</li>
+                    <li><strong>b (bottom)</strong> — заряд −⅓</li>
+                    <li><strong>t (top)</strong> — заряд +⅔ (самый тяжёлый!)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Частицы поля (бозоны-переносчики)</h3>
+                <p>Каждому фундаментальному взаимодействию соответствует своя частица-переносчик:</p>
+
+                <table class="data-table">
+                    <tr>
+                        <th>Взаимодействие</th>
+                        <th>Частица</th>
+                        <th>Свойства</th>
+                    </tr>
+                    <tr>
+                        <td>Электромагнитное</td>
+                        <td><span class="particle-icon pi-photon"></span> Фотон (γ)</td>
+                        <td>Масса = 0, скорость = c</td>
+                    </tr>
+                    <tr>
+                        <td>Сильное</td>
+                        <td>Глюон (g)</td>
+                        <td>Масса = 0, 8 видов, «склеивает» кварки</td>
+                    </tr>
+                    <tr>
+                        <td>Слабое</td>
+                        <td>W⁺, W⁻, Z⁰</td>
+                        <td>Очень тяжёлые (~80–91 ГэВ)</td>
+                    </tr>
+                    <tr>
+                        <td>Гравитационное</td>
+                        <td>Гравитон (теоретич.)</td>
+                        <td>Масса = 0, не обнаружен</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- 9. Античастицы -->
+        <section class="section fade-in" id="section9">
+            <div class="section-header">
+                <div class="section-icon pink">🔄</div>
+                <h2>9. Античастицы</h2>
+            </div>
+
+            <div class="card">
+                <h3>Что такое античастицы?</h3>
+                <p>Каждой элементарной частице соответствует <strong>античастица</strong> — частица с <strong>той же массой и спином</strong>, но с <strong>противоположным электрическим зарядом</strong> и другими квантовыми числами.</p>
+
+                <table class="data-table">
+                    <tr>
+                        <th>Частица</th>
+                        <th>Античастица</th>
+                        <th>Заряд частицы</th>
+                        <th>Заряд античастицы</th>
+                    </tr>
+                    <tr>
+                        <td><span class="particle-icon pi-electron"></span> Электрон (e⁻)</td>
+                        <td><span class="particle-icon pi-positron"></span> Позитрон (e⁺)</td>
+                        <td>−1</td>
+                        <td>+1</td>
+                    </tr>
+                    <tr>
+                        <td><span class="particle-icon pi-proton"></span> Протон (p)</td>
+                        <td>Антипротон (p̄)</td>
+                        <td>+1</td>
+                        <td>−1</td>
+                    </tr>
+                    <tr>
+                        <td><span class="particle-icon pi-neutron"></span> Нейтрон (n)</td>
+                        <td>Антинейтрон (n̄)</td>
+                        <td>0</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <td><span class="particle-icon pi-photon"></span> Фотон (γ)</td>
+                        <td>Фотон (γ)</td>
+                        <td>0</td>
+                        <td>0 (сам себе)</td>
+                    </tr>
+                </table>
+
+                <div class="info-box">
+                    <div class="info-title">📌 Предсказание и открытие</div>
+                    <p><strong>Поль Дирак</strong> в 1928 году предсказал существование позитрона теоретически. В 1932 году <strong>Карл Андерсон</strong> обнаружил позитрон в космических лучах, наблюдая следы частиц в камере Вильсона.</p>
+                </div>
+
+                <p style="margin-top: 14px;"><strong>Аннигиляция</strong> — процесс, при котором частица и античастица при встрече превращаются в фотоны (γ-кванты):</p>
+
+                <div class="formula-label">Аннигиляция электрона и позитрона</div>
+                <div class="formula-box pink">e⁻ + e⁺ → γ + γ</div>
+
+                <p>Энергия каждого фотона: <strong>E = mₑc² = 0,511 МэВ</strong></p>
+            </div>
+        </section>
+
+        <!-- 10. Превращение элементарных частиц -->
+        <section class="section fade-in" id="section10">
+            <div class="section-header">
+                <div class="section-icon purple">✨</div>
+                <h2>10. Превращение элементарных частиц</h2>
+            </div>
+
+            <div class="card">
+                <h3>Типы превращений</h3>
+                <p>Элементарные частицы могут <strong>превращаться друг в друга</strong>. Это не «разрушение» и «создание из ничего», а переход энергии из одной формы в другую.</p>
+
+                <p style="margin-top: 12px;"><strong>β⁻-распад (бета-минус):</strong></p>
+                <div class="formula-label">Нейтрон превращается в протон</div>
+                <div class="formula-box purple">n → p + e⁻ + ν̄ₑ</div>
+                <p>Нейтрон → протон + электрон + антинейтрино</p>
+
+                <p style="margin-top: 16px;"><strong>β⁺-распад (бета-плюс):</strong></p>
+                <div class="formula-label">Протон превращается в нейтрон</div>
+                <div class="formula-box purple">p → n + e⁺ + νₑ</div>
+                <p>Протон → нейтрон + позитрон + нейтрино</p>
+
+                <p style="margin-top: 16px;"><strong>Рождение пары:</strong></p>
+                <div class="formula-label">Фотон → частица + античастица</div>
+                <div class="formula-box purple">γ → e⁻ + e⁺</div>
+                <p>γ-квант с энергией E ≥ 1,022 МэВ может породить пару электрон-позитрон (вблизи ядра).</p>
+
+                <div class="info-box">
+                    <div class="info-title">📌 Законы сохранения</div>
+                    <p>При всех превращениях сохраняются:<br>
+                    • <strong>Энергия</strong> и <strong>импульс</strong><br>
+                    • <strong>Электрический заряд</strong><br>
+                    • <strong>Барионное число</strong><br>
+                    • <strong>Лептонное число</strong> (электронное, мюонное, тау)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. Состав нуклонов -->
+        <section class="section fade-in" id="section11">
+            <div class="section-header">
+                <div class="section-icon green">🧩</div>
+                <h2>11. Состав нуклонов</h2>
+            </div>
+
+            <div class="card">
+                <h3>Кварковая модель</h3>
+                <p><strong>Протоны и нейтроны</strong> не являются элементарными частицами! Они состоят из <strong>кварков</strong>, связанных между собой <strong>глюонами</strong> (переносчиками сильного взаимодействия).</p>
+
+                <p style="margin-top: 12px;"><strong>Состав протона:</strong></p>
+                <div class="formula-box green" style="font-size: 1.1rem;">p = uud</div>
+                <p>Два <strong>u-кварка</strong> (заряд +⅔ каждый) и один <strong>d-кварк</strong> (заряд −⅓):<br>
+                Заряд = (+⅔) + (+⅔) + (−⅓) = <span class="highlight-green">+1</span></p>
+
+                <p style="margin-top: 16px;"><strong>Состав нейтрона:</strong></p>
+                <div class="formula-box green" style="font-size: 1.1rem;">n = udd</div>
+                <p>Один <strong>u-кварк</strong> (заряд +⅔) и два <strong>d-кварка</strong> (заряд −⅓ каждый):<br>
+                Заряд = (+⅔) + (−⅓) + (−⅓) = <span class="highlight-green">0</span></p>
+
+                <div class="info-box">
+                    <div class="info-title">📌 Почему масса протона больше суммы масс кварков?</div>
+                    <p>Суммарная масса трёх кварков составляет лишь ~1% массы протона! Остальные ~99% — это <strong>энергия связи</strong> глюонного поля (E = mc²). Масса возникает из энергии!</p>
+                </div>
+
+                <p style="margin-top: 14px;"><strong>Адроны</strong> — частицы, состоящие из кварков:</p>
+                <ul>
+                    <li><strong>Барионы</strong> — состоят из 3 кварков (протон, нейтрон, гипероны)</li>
+                    <li><strong>Мезоны</strong> — состоят из кварка и антикварка (пион, каон)</li>
+                </ul>
+
+                <p><strong>Свойство конфайнмента:</strong> кварки <strong>не могут существовать свободно</strong> — они всегда «заперты» внутри адронов. При попытке «вырвать» кварк энергия поля создаёт новую пару кварк-антикварк.</p>
+            </div>
+        </section>
+
+        <!-- 12. Космические лучи -->
+        <section class="section fade-in" id="section12">
+            <div class="section-header">
+                <div class="section-icon yellow">🌠</div>
+                <h2>12. Космические лучи</h2>
+            </div>
+
+            <div class="card">
+                <h3>Что такое космические лучи?</h3>
+                <p><strong>Космические лучи</strong> — это потоки высокоэнергетических частиц (в основном протонов и ядер гелия), приходящих из космоса. Они движутся со скоростями, близкими к скорости света.</p>
+
+                <p style="margin-top: 12px;"><strong>Источники:</strong></p>
+                <ul>
+                    <li><strong>Солнце</strong> — низкоэнергетические частицы (солнечный ветер)</li>
+                    <li><strong>Сверхновые звёзды</strong> — ударные волны ускоряют частицы</li>
+                    <li><strong>Активные ядра галактик</strong> — сверхмассивные чёрные дыры</li>
+                    <li><strong>Гамма-всплески</strong> — самые энергичные события во Вселенной</li>
+                </ul>
+
+                <p style="margin-top: 12px;"><strong>Энергия частиц:</strong> от 10⁶ эВ до рекордных 10²⁰ эВ и выше!</p>
+
+                <div class="formula-label">Самая энергичная зарегистрированная частица</div>
+                <div class="formula-box yellow" style="font-size: 1rem;">E ≈ 3·10²⁰ эВ ≈ 50 Дж (частица «Одиночка»)</div>
+
+                <p style="margin-top: 14px;">При столкновении с атмосферой Земли космические частицы создают <strong>ливни вторичных частиц</strong> (мюоны, пионы, электроны, фотоны), которые регистрируются на поверхности.</p>
+
+                <div class="info-box">
+                    <div class="info-title">💡 Интересный факт</div>
+                    <p>Космические лучи — источник <strong>естественного радиационного фона</strong>. На высоте 10 км (уровень полёта самолёта) доза辐射ации в ~100 раз выше, чем на уровне моря. Именно в космических лучах были обнаружены <strong>позитрон, мюон, пион</strong> и другие частицы.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 13. Хронология развития Вселенной -->
+        <section class="section fade-in" id="section13">
+            <div class="section-header">
+                <div class="section-icon orange">⏳</div>
+                <h2>13. Хронология развития Вселенной</h2>
+            </div>
+
+            <div class="card">
+                <h3>От Большого взрыва до наших дней</h3>
+                <p>Согласно модели горячей Вселенной (теория Большого взрыва), возраст Вселенной составляет ≈ <span class="highlight">13,8 млрд лет</span>.</p>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="time-label">t = 0</div>
+                        <p><strong>Большой взрыв</strong> — начало расширения пространства-времени. Температура и плотность бесконечно велики.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time-label">t ≈ 10⁻⁴³ с (Планковская эпоха)</div>
+                        <p>Все четыре фундаментальных взаимодействия объединены. Законы физики неприменимы.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time-label">t ≈ 10⁻³⁶ с (Инфляция)</div>
+                        <p>Вселенная экспоненциально расширяется в ~10²⁶ раз за долю секунды.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time-label">t ≈ 10⁻⁶ с</div>
+                        <p>Образование <strong>кварков и глюонов</strong>. Появляются первые адроны (протоны, нейтроны).</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time-label">t ≈ 1 с</div>
+                        <p><strong>Нуклеосинтез:</strong> образуются ядра дейтерия, гелия-4, лития. Соотношение H:He ≈ 3:1.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time-label">t ≈ 380 000 лет</div>
+                        <p><strong>Рекомбинация:</strong> электроны соединяются с ядрами → образуются атомы. Вселенная становится прозрачной. Излучение этого момента мы наблюдаем как <strong>реликтовое излучение</strong> (T ≈ 2,7 К).</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time-label">t ≈ 200 млн лет</div>
+                        <p>Образование <strong>первых звёзд</strong> и галактик. Начало «космического рассвета».</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time-label">t ≈ 9 млрд лет</div>
+                        <p>Образование <strong>Солнечной системы</strong> (~4,6 млрд лет назад).</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time-label">t ≈ 13,8 млрд лет (сейчас)</div>
+                        <p>Вселенная продолжает <strong>ускоренно расширяться</strong> под действием тёмной энергии. Температура реликтового излучения: 2,725 К.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 14. Адронный коллайдер -->
+        <section class="section fade-in" id="section14">
+            <div class="section-header">
+                <div class="section-icon cyan">⚛️</div>
+                <h2>14. Большой адронный коллайдер (БАК)</h2>
+            </div>
+
+            <div class="card">
+                <h3>Что такое БАК?</h3>
+                <p><strong>Большой адронный коллайдер (LHC — Large Hadron Collider)</strong> — крупнейший в мире ускоритель элементарных частиц, расположенный в <strong>CERN</strong> (Европейская организация по ядерным исследованиям) на границе Швейцарии и Франции.</p>
+
+                <div class="collider-visual">
+                    <div class="collider-ring">
+                        <div class="collider-center"></div>
+                    </div>
+                    <p style="margin-top: 12px; font-size: 0.8rem; color: var(--text-secondary);">Схема столкновения двух пучков частиц</p>
+                </div>
+
+                <p style="margin-top: 12px;"><strong>Основные параметры:</strong></p>
+                <ul>
+                    <li><strong>Длина кольца:</strong> 27 км (под землёй, глубина 50–175 м)</li>
+                    <li><strong>Энергия пучка:</strong> до 6,8 ТэВ на протон (суммарная энергия столкновения 13,6 ТэВ)</li>
+                    <li><strong>Магнитное поле:</strong> 8,3 Тл (сверхпроводящие магниты при T = 1,9 К)</li>
+                    <li><strong>Скорость частиц:</strong> 99,999999% скорости света</li>
+                    <li><strong>Частота столкновений:</strong> ~1 млрд столкновений в секунду</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Главные достижения</h3>
+
+                <p><strong>🏆 Открытие бозона Хиггса (2012)</strong></p>
+                <p>Бозон Хиггса — частица, связанная с полем Хиггса, которое придаёт массу всем элементарным частицам. Предсказан в 1964 году, обнаружен на БАК. За это открытие <strong>Питер Хиггс</strong> и <strong>Франсуа Энглер</strong> получили Нобелевскую премию по физике 2013 года.</p>
+
+                <div class="info-box">
+                    <div class="info-title">📌 Масса бозона Хиггса</div>
+                    <div class="formula-box purple" style="font-size: 1rem;">m_H ≈ 125 ГэВ/c² ≈ 2,2·10⁻²⁵ кг</div>
+                </div>
+
+                <p style="margin-top: 16px;"><strong>Другие задачи БАК:</strong></p>
+                <ul>
+                    <li>Поиск <strong>тёмной материи</strong></li>
+                    <li>Изучение <strong>асимметрии материи и антиматерии</strong></li>
+                    <li>Исследование <strong>кварк-глюонной плазмы</strong> (состояние материи ранней Вселенной)</li>
+                    <li>Поиск <strong>суперсимметричных частиц</strong></li>
+                    <li>Изучение свойств <strong>top-кварка</strong> и <strong>B-мезонов</strong></li>
+                </ul>
+
+                <div class="warning-box">
+                    <div class="warn-title">⚠️ Мифы о БАК</div>
+                    <p>БАК <strong>не может</strong> создать чёрную дыру, способную поглотить Землю. Даже если бы микроскопические чёрные дыры возникали (что маловероятно), они мгновенно испарялись бы за счёт <strong>излучения Хокинга</strong>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer fade-in">
+            <div class="footer-brand">PHYSICS • INTERACTIVE LESSON</div>
+            <p>Физика 9 класс • Термоядерные реакции & Элементарные частицы</p>
+        </footer>
+
+    </main>
+
+    <!-- Scroll to Top -->
+    <div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <svg viewBox="0 0 24 24">
+            <polyline points="6 15 12 9 18 15"></polyline>
+        </svg>
+    </div>
+
+    <script>
+        // ===== SIDEBAR TOGGLE =====
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const overlay = document.getElementById('overlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('active');
+            sidebarToggle.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                // Close sidebar on mobile
+                if (window.innerWidth <= 768 || sidebar.classList.contains('active')) {
+                    toggleSidebar();
+                }
+            }
+        }
+
+        // ===== SCROLL TO TOP BUTTON =====
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        // ===== PROGRESS BAR =====
+        const progressBar = document.getElementById('progressBar');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            progressBar.style.width = progress + '%';
+        });
+
+        // ===== FADE IN ANIMATIONS =====
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -60px 0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(el => observer.observe(el));
+
+        // ===== KEYBOARD SHORTCUT: ESC to close sidebar =====
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && sidebar.classList.contains('active')) {
+                toggleSidebar();
+            }
+        });
+
+        // ===== SWIPE GESTURE FOR SIDEBAR (MOBILE) =====
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, false);
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchEndX - touchStartX;
+
+            // Swipe right from left edge → open sidebar
+            if (diff > 80 && touchStartX < 50 && !sidebar.classList.contains('active')) {
+                toggleSidebar();
+            }
+
+            // Swipe left → close sidebar
+            if (diff < -80 && sidebar.classList.contains('active')) {
+                toggleSidebar();
+            }
+        }, false);
+    </script>
+</body>
+</html>
